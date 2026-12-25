@@ -1,0 +1,10 @@
+[package]
+name = "list-freya"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+list = { path = "../../../list" }
+freya = "0.5"
+
+[workspace]

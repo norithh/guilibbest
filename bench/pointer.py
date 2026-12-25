@@ -46,3 +46,8 @@ class Pointer:
         for state in (1, 0):
             self.send(5, 2, struct.pack("III", self.now(), 0x110, state))
             self.send(5, 4)
+
+    def scroll(self, notches):
+        self.send(5, 5, struct.pack("I", 0))
+        self.send(5, 7, struct.pack("IIii", self.now(), 0, notches * 15 * 256, notches))
+        self.send(5, 4)

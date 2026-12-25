@@ -1,0 +1,10 @@
+[package]
+name = "list-slint"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+list = { path = "../../../list" }
+slint = "1.19"
+
+[workspace]

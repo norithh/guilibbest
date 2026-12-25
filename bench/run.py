@@ -8,7 +8,7 @@ ATTACH = re.compile(r"wl_surface[#@](\d+)\.attach\(wl_buffer")
 COMMIT = re.compile(r"wl_surface[#@](\d+)\.commit\(")
 MODE = re.compile(r"wl_output[#@]\d+\.mode\(\d+, (\d+), (\d+),")
 ENTER = re.compile(r"wl_pointer[#@]\d+\.enter\(\d+, wl_surface[#@](\d+), ([\d.]+), ([\d.]+)\)")
-SIZE = (320, 480)
+SIZES = {"calc": (320, 480), "list": (480, 640)}
 MOTION = re.compile(r"wl_pointer[#@]\d+\.motion\(\d+, ([\d.]+), ([\d.]+)\)")
 LEAVE = re.compile(r"wl_pointer[#@]\d+\.leave\(")
 TICK = os.sysconf("SC_CLK_TCK")
@@ -44,14 +44,50 @@ def locate(pointer, out):
     raise SystemExit("window not found on screen")
 
 
-def use(pointer, out, seconds):
+def frame_ms(out, action):
+    out.pop("first", None)
+    start = time.monotonic()
+    action()
+    time.sleep(0.2)
+    return (out["first"] - start) * 1000 if "first" in out else None
+
+
+def wtype(*args):
+    subprocess.run(["wtype", *args], check=True, timeout=5)
+
+
+def use_list(pointer, out, seconds):
     (width, height), (left, top) = out["screen"], locate(pointer, out)
+    pointer.move(left + 240, top + 340, width, height)
+    time.sleep(0.1)
+    rng = random.Random(1)
+    scrolls, keys = [], []
+    end = time.monotonic() + seconds
+    while time.monotonic() < end:
+        for _ in range(5):
+            scrolls.append(frame_ms(out, lambda: pointer.scroll(3)))
+        # type a word, then clear it
+        for key in rng.choice(("amber", "cedar", "0042", "pine")):
+            keys.append(frame_ms(out, lambda: wtype(key)))
+        keys.append(frame_ms(out, lambda: wtype("-k", "Escape")))
+    scrolls, keys = ([ms for ms in found if ms is not None] for found in (scrolls, keys))
+    return {
+        "scroll_ms": statistics.median(scrolls) if scrolls else None,
+        "scrolls_drawn": len(scrolls),
+        "key_ms": statistics.median(keys) if keys else None,
+        "keys_drawn": len(keys),
+    }
+
+
+def use_calc(pointer, out, seconds):
+    (width, height), (left, top) = out["screen"], locate(pointer, out)
+    size = SIZES["calc"]
     rng = random.Random(1)
     latencies = []
     end = time.monotonic() + seconds
     while time.monotonic() < end:
         column, row = rng.randrange(4), rng.randrange(4)
-        pointer.move(left + (column + 0.5) * SIZE[0] / 4, top + 80 + (row + 0.5) * (SIZE[1] - 80) / 4, width, height)
+        pointer.move(left + (column + 0.5) * size[0] / 4, top + 80 + (row + 0.5) * (size[1] - 80) / 4, width, height)
         time.sleep(0.1)
         out.pop("frame", None)
         clicked = time.monotonic()
@@ -61,10 +97,13 @@ def use(pointer, out, seconds):
             latencies.append((out["frame"] - clicked) * 1000)
         if shutil.which("wtype") and rng.random() < 0.3:
             subprocess.run(["wtype", "-"], input=rng.choice("0123456789+-*="), text=True, timeout=5)
-    return latencies
+    return {
+        "click_ms": statistics.median(latencies) if latencies else None,
+        "clicks_drawn": len(latencies),
+    }
 
 
-def run(binary, pointer, seconds):
+def run(binary, pointer, use, seconds):
     start = time.monotonic()
     proc = subprocess.Popen(
         [binary], env=os.environ | {"WAYLAND_DEBUG": "1"},
@@ -92,6 +131,7 @@ def run(binary, pointer, seconds):
                 attached.add(match[1])
             elif (match := COMMIT.search(line)) and match[1] in attached:
                 out["frame"] = time.monotonic()
+                out.setdefault("first", out["frame"])
                 if not seen.is_set():
                     out["startup_ms"] = (out["frame"] - start) * 1000
                     seen.set()
@@ -106,14 +146,12 @@ def run(binary, pointer, seconds):
         before = sum(map(cpu_s, pids))
         time.sleep(3)
         out["idle_cpu_pct"] = (sum(map(cpu_s, pids)) - before) / 3 * 100
-        latencies = use(pointer, out, seconds)
-        out["click_ms"] = statistics.median(latencies) if latencies else None
-        out["clicks_drawn"] = len(latencies)
+        out |= use(pointer, out, seconds)
         out["pss_used_mb"] = sum(map(pss_kb, tree(proc.pid))) / 1024
     finally:
         proc.kill()
         proc.wait()
-    for key in ("screen", "at", "inside", "frame"):
+    for key in ("screen", "at", "inside", "frame", "first"):
         out.pop(key, None)
     return out
 
@@ -152,6 +190,7 @@ def main():
     args.add_argument("--use-seconds", type=float, default=20)
     args = args.parse_args()
 
+    use = use_list if args.name.endswith("-list") else use_calc
     sway = headless()
     try:
         pointer = Pointer()
@@ -161,7 +200,7 @@ def main():
             holder = subprocess.Popen(["wtype", "-k", "Shift_L", "-s", "600000"])
             time.sleep(0.5)
             try:
-                runs.append(run(args.binary, pointer, args.use_seconds))
+                runs.append(run(args.binary, pointer, use, args.use_seconds))
             except (SystemExit, OSError, KeyError) as error:
                 print("run failed:", error)
                 failed += 1
@@ -172,8 +211,10 @@ def main():
         sway.terminate()
 
     result = {"name": args.name, "machine": args.machine, "renderer": runs[0].get("renderer"), "failed_runs": failed}
-    for key in ("startup_ms", "pss_idle_mb", "pss_used_mb", "idle_cpu_pct", "click_ms", "clicks_drawn"):
-        result[key] = round(statistics.median(r[key] for r in runs if r[key] is not None), 2)
+    for key in runs[0]:
+        if key != "renderer":
+            values = [r[key] for r in runs if r[key] is not None]
+            result[key] = round(statistics.median(values), 2) if values else None
     result["binary_mb"] = round(os.path.getsize(args.binary) / 1e6, 2)
     result["runs"] = runs
     path = Path(__file__).parent.parent / "results" / args.machine / f"{args.name}.json"

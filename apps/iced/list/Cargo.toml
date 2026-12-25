@@ -1,0 +1,10 @@
+[package]
+name = "list-iced"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+list = { path = "../../../list" }
+iced = { version = "0.14", features = ["canvas"] }
+
+[workspace]

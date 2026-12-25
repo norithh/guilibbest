@@ -1,0 +1,10 @@
+[package]
+name = "list-egui"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+list = { path = "../../../list" }
+eframe = "0.38"
+
+[workspace]
