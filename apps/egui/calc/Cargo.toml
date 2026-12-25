@@ -1,0 +1,8 @@
+[package]
+name = "calc-egui"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+calc = { path = "../../../calc" }
+eframe = "0.38"

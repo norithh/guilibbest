@@ -1,0 +1,29 @@
+{
+ "name": "egui-calc",
+ "machine": "dough",
+ "renderer": "llvmpipe (LLVM 23.1.7, 256 bits)",
+ "startup_ms": 82.02,
+ "pss_mb": 85.77,
+ "idle_cpu_pct": 0.0,
+ "binary_mb": 16.3,
+ "runs": [
+  {
+   "renderer": "llvmpipe (LLVM 23.1.7, 256 bits)",
+   "startup_ms": 81.50912500013874,
+   "pss_mb": 87.53125,
+   "idle_cpu_pct": 0.0
+  },
+  {
+   "renderer": "llvmpipe (LLVM 23.1.7, 256 bits)",
+   "startup_ms": 82.02158899985079,
+   "pss_mb": 85.76953125,
+   "idle_cpu_pct": 0.0
+  },
+  {
+   "renderer": "llvmpipe (LLVM 23.1.7, 256 bits)",
+   "startup_ms": 94.17171499990218,
+   "pss_mb": 83.3623046875,
+   "idle_cpu_pct": 0.0
+  }
+ ]
+}
