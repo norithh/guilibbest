@@ -19,6 +19,7 @@ fi
 cp /etc/resolv.conf $R/etc/resolv.conf
 echo 'Server = https://geo.mirror.pkgbuild.com/$repo/os/$arch' > $R/etc/pacman.d/mirrorlist
 sed -i 's/^CheckSpace/#CheckSpace/; s/^#\?DisableSandbox.*//' $R/etc/pacman.conf
+sed -i 's/^DownloadUser/#DownloadUser/' $R/etc/pacman.conf
 sed -i '/^\[options\]/a DisableSandbox' $R/etc/pacman.conf
 export PROOT_NO_SECCOMP=1
 P="$PR -R $R -b /dev -b /proc -b /sys"
