@@ -1,0 +1,105 @@
+{
+ "name": "gpui-calc",
+ "machine": "dough",
+ "renderer": "llvmpipe (LLVM 23.1.7, 256 bits)",
+ "failed_runs": 0,
+ "startup_ms": 161.84,
+ "pss_idle_mb": 99.47,
+ "pss_used_mb": 99.22,
+ "idle_cpu_pct": 0.0,
+ "click_ms": 1.44,
+ "clicks_drawn": 66.0,
+ "binary_mb": 37.16,
+ "runs": [
+  {
+   "renderer": "llvmpipe (LLVM 23.1.7, 256 bits)",
+   "startup_ms": 159.6825569995417,
+   "pss_idle_mb": 99.8115234375,
+   "idle_cpu_pct": 0.0,
+   "click_ms": 1.462100500248198,
+   "clicks_drawn": 66,
+   "pss_used_mb": 99.3232421875
+  },
+  {
+   "renderer": "llvmpipe (LLVM 23.1.7, 256 bits)",
+   "startup_ms": 161.08616399924358,
+   "pss_idle_mb": 99.677734375,
+   "idle_cpu_pct": 0.0,
+   "click_ms": 1.4282844995250343,
+   "clicks_drawn": 66,
+   "pss_used_mb": 99.349609375
+  },
+  {
+   "renderer": "llvmpipe (LLVM 23.1.7, 256 bits)",
+   "startup_ms": 160.40426600011415,
+   "pss_idle_mb": 99.4765625,
+   "idle_cpu_pct": 0.0,
+   "click_ms": 1.457128999845736,
+   "clicks_drawn": 66,
+   "pss_used_mb": 99.078125
+  },
+  {
+   "renderer": "llvmpipe (LLVM 23.1.7, 256 bits)",
+   "startup_ms": 161.92786800002068,
+   "pss_idle_mb": 99.3603515625,
+   "idle_cpu_pct": 0.0,
+   "click_ms": 1.4435250000133237,
+   "clicks_drawn": 66,
+   "pss_used_mb": 98.9150390625
+  },
+  {
+   "renderer": "llvmpipe (LLVM 23.1.7, 256 bits)",
+   "startup_ms": 160.35317499972734,
+   "pss_idle_mb": 98.712890625,
+   "idle_cpu_pct": 0.0,
+   "click_ms": 1.421103499524179,
+   "clicks_drawn": 66,
+   "pss_used_mb": 98.310546875
+  },
+  {
+   "renderer": "llvmpipe (LLVM 23.1.7, 256 bits)",
+   "startup_ms": 163.4961330000806,
+   "pss_idle_mb": 99.6572265625,
+   "idle_cpu_pct": 0.0,
+   "click_ms": 1.4433330002248113,
+   "clicks_drawn": 66,
+   "pss_used_mb": 99.2509765625
+  },
+  {
+   "renderer": "llvmpipe (LLVM 23.1.7, 256 bits)",
+   "startup_ms": 161.75313500025368,
+   "pss_idle_mb": 99.7685546875,
+   "idle_cpu_pct": 0.0,
+   "click_ms": 1.4473750002252928,
+   "clicks_drawn": 66,
+   "pss_used_mb": 99.3857421875
+  },
+  {
+   "renderer": "llvmpipe (LLVM 23.1.7, 256 bits)",
+   "startup_ms": 162.2649150003781,
+   "pss_idle_mb": 99.4599609375,
+   "idle_cpu_pct": 0.0,
+   "click_ms": 1.4210574995559,
+   "clicks_drawn": 66,
+   "pss_used_mb": 99.306640625
+  },
+  {
+   "renderer": "llvmpipe (LLVM 23.1.7, 256 bits)",
+   "startup_ms": 162.66247400017164,
+   "pss_idle_mb": 99.3291015625,
+   "idle_cpu_pct": 0.0,
+   "click_ms": 1.4222545000848186,
+   "clicks_drawn": 66,
+   "pss_used_mb": 99.1728515625
+  },
+  {
+   "renderer": "llvmpipe (LLVM 23.1.7, 256 bits)",
+   "startup_ms": 163.8143370000762,
+   "pss_idle_mb": 99.384765625,
+   "idle_cpu_pct": 0.0,
+   "click_ms": 1.429846999599249,
+   "clicks_drawn": 66,
+   "pss_used_mb": 99.193359375
+  }
+ ]
+}

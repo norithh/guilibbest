@@ -1,0 +1,95 @@
+{
+ "name": "freya-calc",
+ "machine": "dough",
+ "renderer": null,
+ "failed_runs": 0,
+ "startup_ms": 73.25,
+ "pss_idle_mb": 76.23,
+ "pss_used_mb": 75.69,
+ "idle_cpu_pct": 0.0,
+ "click_ms": 1.69,
+ "clicks_drawn": 47.0,
+ "binary_mb": 35.47,
+ "runs": [
+  {
+   "startup_ms": 76.34004600004118,
+   "pss_idle_mb": 76.2919921875,
+   "idle_cpu_pct": 0.0,
+   "click_ms": 1.7126599996117875,
+   "clicks_drawn": 47,
+   "pss_used_mb": 75.7333984375
+  },
+  {
+   "startup_ms": 78.96564899965597,
+   "pss_idle_mb": 76.0556640625,
+   "idle_cpu_pct": 0.0,
+   "click_ms": 1.6860740006450214,
+   "clicks_drawn": 47,
+   "pss_used_mb": 75.5029296875
+  },
+  {
+   "startup_ms": 73.37757700042857,
+   "pss_idle_mb": 75.634765625,
+   "idle_cpu_pct": 0.0,
+   "click_ms": 1.671110000643239,
+   "clicks_drawn": 47,
+   "pss_used_mb": 75.0791015625
+  },
+  {
+   "startup_ms": 73.8646380004866,
+   "pss_idle_mb": 76.3916015625,
+   "idle_cpu_pct": 0.0,
+   "click_ms": 1.6770299998825067,
+   "clicks_drawn": 47,
+   "pss_used_mb": 75.83203125
+  },
+  {
+   "startup_ms": 73.11505899997428,
+   "pss_idle_mb": 76.5185546875,
+   "idle_cpu_pct": 0.0,
+   "click_ms": 1.7199840003740974,
+   "clicks_drawn": 47,
+   "pss_used_mb": 75.9677734375
+  },
+  {
+   "startup_ms": 74.83443799992529,
+   "pss_idle_mb": 76.294921875,
+   "idle_cpu_pct": 0.0,
+   "click_ms": 1.6742409998187213,
+   "clicks_drawn": 47,
+   "pss_used_mb": 75.728515625
+  },
+  {
+   "startup_ms": 72.96728199980862,
+   "pss_idle_mb": 76.173828125,
+   "idle_cpu_pct": 0.0,
+   "click_ms": 1.7038989999491605,
+   "clicks_drawn": 47,
+   "pss_used_mb": 75.623046875
+  },
+  {
+   "startup_ms": 73.02548299958289,
+   "pss_idle_mb": 76.1416015625,
+   "idle_cpu_pct": 0.0,
+   "click_ms": 1.6860550003912067,
+   "clicks_drawn": 47,
+   "pss_used_mb": 75.6572265625
+  },
+  {
+   "startup_ms": 73.00592399951711,
+   "pss_idle_mb": 75.9345703125,
+   "idle_cpu_pct": 0.0,
+   "click_ms": 1.6871340003490332,
+   "clicks_drawn": 47,
+   "pss_used_mb": 75.3798828125
+  },
+  {
+   "startup_ms": 73.02976699975261,
+   "pss_idle_mb": 76.490234375,
+   "idle_cpu_pct": 0.0,
+   "click_ms": 1.6842710001583328,
+   "clicks_drawn": 47,
+   "pss_used_mb": 75.939453125
+  }
+ ]
+}

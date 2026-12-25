@@ -20,3 +20,13 @@ Slint, egui, iced, Freya and gpui: startup, memory, snappiness.
     ./bench.sh dough
 
 Needs `sway` and `wtype`. The harness runs apps in its own headless sway, starts them, waits, then clicks and types for 20s. RAM is read before and after.
+
+## Results (dough, 10 runs, median)
+
+| library | startup ms | idle MB | used MB | idle CPU % | click ms | clicks drawn | binary MB | failed runs |
+|---|---|---|---|---|---|---|---|---|
+| egui | 74.8 | 81.06 | 81.24 | 0.0 | 19.62 | 66.0 | 28.59 | 0 |
+| iced | 109.14 | 86.12 | 87.41 | 0.0 | 3.44 | 66.0 | 22.22 | 0 |
+| slint | 69.37 | 78.62 | 78.39 | 0.0 | 1.71 | 47.0 | 27.86 | 0 |
+| freya | 73.25 | 76.23 | 75.69 | 0.0 | 1.69 | 47.0 | 35.47 | 0 |
+| gpui | 161.84 | 99.47 | 99.22 | 0.0 | 1.44 | 66.0 | 37.16 | 0 |

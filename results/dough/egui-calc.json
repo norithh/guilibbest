@@ -2,31 +2,104 @@
  "name": "egui-calc",
  "machine": "dough",
  "renderer": "llvmpipe (LLVM 23.1.7, 256 bits)",
- "startup_ms": 72.78,
- "pss_idle_mb": 80.22,
- "pss_used_mb": 80.32,
+ "failed_runs": 0,
+ "startup_ms": 74.8,
+ "pss_idle_mb": 81.06,
+ "pss_used_mb": 81.24,
  "idle_cpu_pct": 0.0,
- "click_ms": 19.69,
- "clicks_drawn": 67.0,
+ "click_ms": 19.62,
+ "clicks_drawn": 66.0,
  "binary_mb": 28.59,
  "runs": [
   {
    "renderer": "llvmpipe (LLVM 23.1.7, 256 bits)",
-   "startup_ms": 73.00135699961174,
-   "pss_idle_mb": 80.279296875,
+   "startup_ms": 75.02457000009599,
+   "pss_idle_mb": 81.1552734375,
    "idle_cpu_pct": 0.0,
-   "click_ms": 19.680204999986017,
-   "clicks_drawn": 67,
-   "pss_used_mb": 81.2607421875
+   "click_ms": 19.682512499912264,
+   "clicks_drawn": 66,
+   "pss_used_mb": 81.3115234375
   },
   {
    "renderer": "llvmpipe (LLVM 23.1.7, 256 bits)",
-   "startup_ms": 72.56796499996199,
-   "pss_idle_mb": 80.1689453125,
+   "startup_ms": 75.4241450003974,
+   "pss_idle_mb": 81.3388671875,
    "idle_cpu_pct": 0.0,
-   "click_ms": 19.690824000008433,
-   "clicks_drawn": 67,
-   "pss_used_mb": 79.384765625
+   "click_ms": 19.618344500031526,
+   "clicks_drawn": 66,
+   "pss_used_mb": 81.5146484375
+  },
+  {
+   "renderer": "llvmpipe (LLVM 23.1.7, 256 bits)",
+   "startup_ms": 76.14626199938357,
+   "pss_idle_mb": 80.6630859375,
+   "idle_cpu_pct": 0.0,
+   "click_ms": 19.584520499392966,
+   "clicks_drawn": 66,
+   "pss_used_mb": 80.8623046875
+  },
+  {
+   "renderer": "llvmpipe (LLVM 23.1.7, 256 bits)",
+   "startup_ms": 76.90572399951634,
+   "pss_idle_mb": 80.62109375,
+   "idle_cpu_pct": 0.0,
+   "click_ms": 19.623724499524542,
+   "clicks_drawn": 66,
+   "pss_used_mb": 80.810546875
+  },
+  {
+   "renderer": "llvmpipe (LLVM 23.1.7, 256 bits)",
+   "startup_ms": 74.66884699988441,
+   "pss_idle_mb": 81.41015625,
+   "idle_cpu_pct": 0.0,
+   "click_ms": 19.653500499771326,
+   "clicks_drawn": 66,
+   "pss_used_mb": 81.58203125
+  },
+  {
+   "renderer": "[12:42:47.559455]  -> wl_display#1.sync(new id wl_callback#91)",
+   "startup_ms": 73.00616500015167,
+   "pss_idle_mb": 81.5361328125,
+   "idle_cpu_pct": 0.0,
+   "click_ms": 19.612675499956822,
+   "clicks_drawn": 66,
+   "pss_used_mb": 81.7431640625
+  },
+  {
+   "renderer": "llvmpipe (LLVM 23.1.7, 256 bits)",
+   "startup_ms": 74.92794300014793,
+   "pss_idle_mb": 81.25390625,
+   "idle_cpu_pct": 0.0,
+   "click_ms": 19.598070000483858,
+   "clicks_drawn": 66,
+   "pss_used_mb": 81.484375
+  },
+  {
+   "renderer": "[12:43:39.525543]  -> wl_display#1.get_registry(new id wl_registry#90)",
+   "startup_ms": 71.92396099981124,
+   "pss_idle_mb": 80.5166015625,
+   "idle_cpu_pct": 0.0,
+   "click_ms": 19.621623500370333,
+   "clicks_drawn": 66,
+   "pss_used_mb": 80.7275390625
+  },
+  {
+   "renderer": "[12:44:05.506524]  -> wl_display#1.get_registry(new id wl_registry#90)",
+   "startup_ms": 73.94582500000979,
+   "pss_idle_mb": 80.390625,
+   "idle_cpu_pct": 0.0,
+   "click_ms": 19.584022000344703,
+   "clicks_drawn": 66,
+   "pss_used_mb": 80.66015625
+  },
+  {
+   "renderer": "llvmpipe (LLVM 23.1.7, 256 bits)[12:44:31.491892]  -> wl_display#1.get_registry(new id wl_registry#90)",
+   "startup_ms": 73.10640500054433,
+   "pss_idle_mb": 80.958984375,
+   "idle_cpu_pct": 0.0,
+   "click_ms": 19.662895500459854,
+   "clicks_drawn": 66,
+   "pss_used_mb": 81.166015625
   }
  ]
 }
