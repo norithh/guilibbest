@@ -16,13 +16,11 @@ Slint, egui, iced, Freya and gpui: startup, memory, snappiness.
 5. dashboard, 8 animated charts
 
 ## Run
-On any glibc Arch x86_64 machine, no build needed:
+On any glibc Arch x86_64 machine, no build, no login:
 
-    gh auth login
-    gh auth setup-git
-    gh repo clone norithh/guilibbest && guilibbest/test.sh
+    git clone https://github.com/norithh/guilibbest && guilibbest/test.sh
 
-`test.sh` installs missing packages, downloads the release binaries, runs the benchmark and pushes `results/<hostname>/`.
+`test.sh [RUNS] [MACHINE]` installs missing packages, downloads the release binaries, runs the benchmark and prints a summary. `PUSH=1 ./test.sh` also commits and pushes `results/<hostname>/` (needs write access).
 
 After a code change: `./build.sh`, then upload a new release.
 
