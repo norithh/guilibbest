@@ -5,7 +5,7 @@ Slint, egui, iced, Freya and gpui: startup, memory, snappiness.
 ## Rules
 - allowed from a library: window, input events, rect and text drawing
 - not allowed: widgets, layout containers, virtualization, scrolling, text editing
-- same spec, window size and release profile for every lib
+- same spec, window size and stock `cargo build --release` for every lib
 - results are never compared across machines
 
 ## Apps

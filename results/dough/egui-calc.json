@@ -2,31 +2,31 @@
  "name": "egui-calc",
  "machine": "dough",
  "renderer": "llvmpipe (LLVM 23.1.7, 256 bits)",
- "startup_ms": 71.22,
- "pss_idle_mb": 78.0,
- "pss_used_mb": 78.66,
+ "startup_ms": 72.78,
+ "pss_idle_mb": 80.22,
+ "pss_used_mb": 80.32,
  "idle_cpu_pct": 0.0,
- "click_ms": 19.64,
+ "click_ms": 19.69,
  "clicks_drawn": 67.0,
- "binary_mb": 16.3,
+ "binary_mb": 28.59,
  "runs": [
   {
    "renderer": "llvmpipe (LLVM 23.1.7, 256 bits)",
-   "startup_ms": 71.29213400003209,
-   "pss_idle_mb": 77.837890625,
+   "startup_ms": 73.00135699961174,
+   "pss_idle_mb": 80.279296875,
    "idle_cpu_pct": 0.0,
-   "click_ms": 19.608355999935156,
+   "click_ms": 19.680204999986017,
    "clicks_drawn": 67,
-   "pss_used_mb": 78.6904296875
+   "pss_used_mb": 81.2607421875
   },
   {
    "renderer": "llvmpipe (LLVM 23.1.7, 256 bits)",
-   "startup_ms": 71.14874100034285,
-   "pss_idle_mb": 78.1533203125,
+   "startup_ms": 72.56796499996199,
+   "pss_idle_mb": 80.1689453125,
    "idle_cpu_pct": 0.0,
-   "click_ms": 19.679980000091746,
+   "click_ms": 19.690824000008433,
    "clicks_drawn": 67,
-   "pss_used_mb": 78.625
+   "pss_used_mb": 79.384765625
   }
  ]
 }
