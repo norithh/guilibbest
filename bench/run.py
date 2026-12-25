@@ -60,7 +60,7 @@ def use(pointer, out, seconds):
         if "frame" in out:
             latencies.append((out["frame"] - clicked) * 1000)
         if shutil.which("wtype") and rng.random() < 0.3:
-            subprocess.run(["wtype", rng.choice("0123456789+-*=")], check=False)
+            subprocess.run(["wtype", "-"], input=rng.choice("0123456789+-*="), text=True, timeout=5)
     return latencies
 
 
@@ -163,6 +163,8 @@ def main():
             except (SystemExit, OSError, KeyError) as error:
                 print("run failed:", error)
                 failed += 1
+        if holder.poll() is not None:
+            raise SystemExit(f"keyboard holder exited with {holder.returncode}")
         holder.kill()
     finally:
         sway.terminate()
