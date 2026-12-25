@@ -19,4 +19,4 @@ Slint, egui, iced, Freya and gpui: startup, memory, snappiness.
     cargo build --release
     python3 bench/run.py target/release/calc-egui --name egui-calc --machine dough
 
-On Dough, point `XDG_RUNTIME_DIR` and `WAYLAND_DISPLAY` at the selkies socket. Without a display the harness starts headless sway.
+Needs `sway` and `wtype`. The harness runs apps in its own headless sway, starts them, waits, then clicks and types for 20s. RAM is read before and after.

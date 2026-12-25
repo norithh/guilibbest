@@ -1,9 +1,16 @@
 #!/usr/bin/env python3
-import argparse, json, os, re, statistics, subprocess, tempfile, threading, time
+import argparse, json, os, random, re, shutil, statistics, subprocess, tempfile, threading, time
 from pathlib import Path
+
+from pointer import Pointer
 
 ATTACH = re.compile(r"wl_surface[#@](\d+)\.attach\(wl_buffer")
 COMMIT = re.compile(r"wl_surface[#@](\d+)\.commit\(")
+MODE = re.compile(r"wl_output[#@]\d+\.mode\(\d+, (\d+), (\d+),")
+ENTER = re.compile(r"wl_pointer[#@]\d+\.enter\(\d+, wl_surface[#@](\d+), ([\d.]+), ([\d.]+)\)")
+SIZE = (320, 480)
+MOTION = re.compile(r"wl_pointer[#@]\d+\.motion\(\d+, ([\d.]+), ([\d.]+)\)")
+LEAVE = re.compile(r"wl_pointer[#@]\d+\.leave\(")
 TICK = os.sysconf("SC_CLK_TCK")
 
 
@@ -25,7 +32,39 @@ def cpu_s(pid):
     return (int(fields[11]) + int(fields[12])) / TICK
 
 
-def run(binary):
+def locate(pointer, out):
+    width, height = out["screen"]
+    for y in range(40, height, 160):
+        for x in range(40, width, 120):
+            out.pop("at", None)
+            pointer.move(x, y, width, height)
+            time.sleep(0.05)
+            if "at" in out:
+                return x - out["at"][0], y - out["at"][1]
+    raise SystemExit("window not found on screen")
+
+
+def use(pointer, out, seconds):
+    (width, height), (left, top) = out["screen"], locate(pointer, out)
+    rng = random.Random(1)
+    latencies = []
+    end = time.monotonic() + seconds
+    while time.monotonic() < end:
+        column, row = rng.randrange(4), rng.randrange(4)
+        pointer.move(left + (column + 0.5) * SIZE[0] / 4, top + 80 + (row + 0.5) * (SIZE[1] - 80) / 4, width, height)
+        time.sleep(0.1)
+        out.pop("frame", None)
+        clicked = time.monotonic()
+        pointer.click()
+        time.sleep(0.2)
+        if "frame" in out:
+            latencies.append((out["frame"] - clicked) * 1000)
+        if shutil.which("wtype") and rng.random() < 0.3:
+            subprocess.run(["wtype", rng.choice("0123456789+-*=")], check=False)
+    return latencies
+
+
+def run(binary, pointer, seconds):
     start = time.monotonic()
     proc = subprocess.Popen(
         [binary], env=os.environ | {"WAYLAND_DEBUG": "1"},
@@ -38,11 +77,24 @@ def run(binary):
         for line in proc.stderr:
             if line.startswith("renderer: "):
                 out["renderer"] = line[10:].strip()
+            elif match := MODE.search(line):
+                out["screen"] = int(match[1]), int(match[2])
+            elif match := ENTER.search(line):
+                out["inside"] = match[1] in attached
+                if out["inside"]:
+                    out["at"] = float(match[2]), float(match[3])
+            elif LEAVE.search(line):
+                out["inside"] = False
+            elif match := MOTION.search(line):
+                if out.get("inside"):
+                    out["at"] = float(match[1]), float(match[2])
             elif match := ATTACH.search(line):
                 attached.add(match[1])
-            elif not seen.is_set() and (match := COMMIT.search(line)) and match[1] in attached:
-                out["startup_ms"] = (time.monotonic() - start) * 1000
-                seen.set()
+            elif (match := COMMIT.search(line)) and match[1] in attached:
+                out["frame"] = time.monotonic()
+                if not seen.is_set():
+                    out["startup_ms"] = (out["frame"] - start) * 1000
+                    seen.set()
 
     threading.Thread(target=drain, daemon=True).start()
     try:
@@ -50,13 +102,19 @@ def run(binary):
             raise SystemExit(f"no frame from {binary}")
         time.sleep(2)
         pids = tree(proc.pid)
-        out["pss_mb"] = sum(map(pss_kb, pids)) / 1024
+        out["pss_idle_mb"] = sum(map(pss_kb, pids)) / 1024
         before = sum(map(cpu_s, pids))
         time.sleep(3)
         out["idle_cpu_pct"] = (sum(map(cpu_s, pids)) - before) / 3 * 100
+        latencies = use(pointer, out, seconds)
+        out["click_ms"] = statistics.median(latencies) if latencies else None
+        out["clicks_drawn"] = len(latencies)
+        out["pss_used_mb"] = sum(map(pss_kb, tree(proc.pid))) / 1024
     finally:
         proc.kill()
         proc.wait()
+    for key in ("screen", "at", "inside", "frame"):
+        out.pop(key, None)
     return out
 
 
@@ -65,11 +123,17 @@ def headless():
     before = set(runtime.glob("wayland-*"))
     config = Path(tempfile.mkstemp()[1])
     config.write_text('for_window [app_id=".*"] floating enable\n')
-    sway = subprocess.Popen(
-        ["sway", "-c", config],
-        env=os.environ | {"WLR_BACKENDS": "headless", "WLR_LIBINPUT_NO_DEVICES": "1", "WLR_RENDERER": "pixman"},
-        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
-    )
+    env = os.environ | {"WLR_BACKENDS": "headless", "WLR_LIBINPUT_NO_DEVICES": "1"}
+    env.pop("WAYLAND_DISPLAY", None)
+    if not Path("/dev/dri").exists():
+        env["WLR_RENDERER"] = "pixman"
+    options = {"env": env, "stdout": subprocess.DEVNULL, "stderr": subprocess.DEVNULL}
+    try:
+        sway = subprocess.Popen(["sway", "-c", config], **options)
+    except PermissionError:
+        # containers refuse binaries with file capabilities, a copy has none
+        copy = shutil.copy(shutil.which("sway"), tempfile.mkdtemp())
+        sway = subprocess.Popen([copy, "-c", config], **options)
     for _ in range(100):
         time.sleep(0.1)
         if new := [p for p in set(runtime.glob("wayland-*")) - before if p.suffix != ".lock"]:
@@ -85,18 +149,19 @@ def main():
     args.add_argument("--name", required=True)
     args.add_argument("--machine", required=True)
     args.add_argument("--runs", type=int, default=30)
+    args.add_argument("--use-seconds", type=float, default=20)
     args = args.parse_args()
 
-    sway = None if os.environ.get("WAYLAND_DISPLAY") else headless()
+    sway = headless()
     try:
-        runs = [run(args.binary) for _ in range(args.runs)]
+        pointer = Pointer()
+        runs = [run(args.binary, pointer, args.use_seconds) for _ in range(args.runs)]
     finally:
-        if sway:
-            sway.terminate()
+        sway.terminate()
 
     result = {"name": args.name, "machine": args.machine, "renderer": runs[0].get("renderer")}
-    for key in ("startup_ms", "pss_mb", "idle_cpu_pct"):
-        result[key] = round(statistics.median(r[key] for r in runs), 2)
+    for key in ("startup_ms", "pss_idle_mb", "pss_used_mb", "idle_cpu_pct", "click_ms", "clicks_drawn"):
+        result[key] = round(statistics.median(r[key] for r in runs if r[key] is not None), 2)
     result["binary_mb"] = round(os.path.getsize(args.binary) / 1e6, 2)
     result["runs"] = runs
     path = Path(__file__).parent.parent / "results" / args.machine / f"{args.name}.json"
