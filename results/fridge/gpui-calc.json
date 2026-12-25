@@ -1,0 +1,13 @@
+{
+  "name": "gpui-calc",
+  "machine": "fridge",
+  "renderer": "Intel(R) HD Graphics 400 (BSW)",
+  "failed_runs": 0,
+  "startup_ms": 914.0,
+  "pss_idle_mb": 52.14,
+  "pss_used_mb": 52.62,
+  "idle_cpu_pct": 0.0,
+  "click_ms": 5.43,
+  "clicks_drawn": 65,
+  "binary_mb": 37.16
+}

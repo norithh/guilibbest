@@ -1,0 +1,13 @@
+{
+  "name": "egui-calc",
+  "machine": "fridge",
+  "renderer": "Intel(R) HD Graphics 400 (BSW)",
+  "failed_runs": 0,
+  "startup_ms": 844.32,
+  "pss_idle_mb": 51.2,
+  "pss_used_mb": 51.55,
+  "idle_cpu_pct": 0.0,
+  "click_ms": 25.75,
+  "clicks_drawn": 65,
+  "binary_mb": 28.59
+}

@@ -1,0 +1,13 @@
+{
+  "name": "slint-calc",
+  "machine": "fridge",
+  "renderer": null,
+  "failed_runs": 0,
+  "startup_ms": 1104.24,
+  "pss_idle_mb": 50.98,
+  "pss_used_mb": 51.05,
+  "idle_cpu_pct": 0.0,
+  "click_ms": 11.18,
+  "clicks_drawn": 45,
+  "binary_mb": 27.86
+}

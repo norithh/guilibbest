@@ -1,0 +1,13 @@
+{
+  "name": "iced-calc",
+  "machine": "fridge",
+  "renderer": null,
+  "failed_runs": 0,
+  "startup_ms": 371.42,
+  "pss_idle_mb": 42.86,
+  "pss_used_mb": 44.85,
+  "idle_cpu_pct": 0.0,
+  "click_ms": 6.06,
+  "clicks_drawn": 65,
+  "binary_mb": 22.22
+}

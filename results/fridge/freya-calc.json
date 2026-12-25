@@ -1,0 +1,13 @@
+{
+  "name": "freya-calc",
+  "machine": "fridge",
+  "renderer": null,
+  "failed_runs": 0,
+  "startup_ms": 839.88,
+  "pss_idle_mb": 28.55,
+  "pss_used_mb": 28.67,
+  "idle_cpu_pct": 0.0,
+  "click_ms": 9.77,
+  "clicks_drawn": 45,
+  "binary_mb": 35.47
+}
