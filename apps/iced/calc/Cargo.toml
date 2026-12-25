@@ -1,0 +1,10 @@
+[package]
+name = "calc-iced"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+calc = { path = "../../../calc" }
+iced = { version = "0.14", features = ["canvas"] }
+
+[workspace]

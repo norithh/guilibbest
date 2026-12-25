@@ -155,11 +155,19 @@ def main():
     sway = headless()
     try:
         pointer = Pointer()
-        runs = [run(args.binary, pointer, args.use_seconds) for _ in range(args.runs)]
+        holder = subprocess.Popen(["wtype", "-s", "86400000"])
+        runs, failed = [], 0
+        for _ in range(args.runs):
+            try:
+                runs.append(run(args.binary, pointer, args.use_seconds))
+            except (SystemExit, OSError, KeyError) as error:
+                print("run failed:", error)
+                failed += 1
+        holder.kill()
     finally:
         sway.terminate()
 
-    result = {"name": args.name, "machine": args.machine, "renderer": runs[0].get("renderer")}
+    result = {"name": args.name, "machine": args.machine, "renderer": runs[0].get("renderer"), "failed_runs": failed}
     for key in ("startup_ms", "pss_idle_mb", "pss_used_mb", "idle_cpu_pct", "click_ms", "clicks_drawn"):
         result[key] = round(statistics.median(r[key] for r in runs if r[key] is not None), 2)
     result["binary_mb"] = round(os.path.getsize(args.binary) / 1e6, 2)
@@ -170,4 +178,5 @@ def main():
     print({k: v for k, v in result.items() if k != "runs"})
 
 
-main()
+if __name__ == "__main__":
+    main()

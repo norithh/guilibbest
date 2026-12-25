@@ -16,7 +16,7 @@ Slint, egui, iced, Freya and gpui: startup, memory, snappiness.
 5. dashboard, 8 animated charts
 
 ## Run
-    cargo build --release
-    python3 bench/run.py target/release/calc-egui --name egui-calc --machine dough
+    ./build.sh
+    ./bench.sh dough
 
 Needs `sway` and `wtype`. The harness runs apps in its own headless sway, starts them, waits, then clicks and types for 20s. RAM is read before and after.

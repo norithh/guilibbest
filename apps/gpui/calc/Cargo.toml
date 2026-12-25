@@ -1,0 +1,12 @@
+[package]
+name = "calc-gpui"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+calc = { path = "../../../calc" }
+gpui = "0.3"
+gpui_platform = { version = "0.3", features = ["wayland"] }
+anyhow = "1"
+
+[workspace]

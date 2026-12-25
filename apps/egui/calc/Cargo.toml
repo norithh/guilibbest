@@ -6,3 +6,5 @@ edition = "2024"
 [dependencies]
 calc = { path = "../../../calc" }
 eframe = "0.38"
+
+[workspace]
