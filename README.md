@@ -35,3 +35,12 @@ Needs `sway` and `wtype`. The harness runs apps in its own headless sway, starts
 | slint | 69.37 | 78.62 | 78.39 | 0.0 | 1.71 | 47.0 | 27.86 | 0 |
 | freya | 73.25 | 76.23 | 75.69 | 0.0 | 1.69 | 47.0 | 35.47 | 0 |
 | gpui | 161.84 | 99.47 | 99.22 | 0.0 | 1.44 | 66.0 | 37.16 | 0 |
+
+Notes:
+- software rendering (llvmpipe) in a container, not a real GPU
+- slint and freya drew 47 clicks, the others 66 (unexplained yet)
+- freya's binary is big because it links Skia statically; stripping takes it from 35.5 to 28.5 MB (all binaries are stock unstripped release builds)
+
+## Google Colab (untested)
+
+Colab is Ubuntu, so run the Arch binaries inside an Arch chroot: see `colab.sh` and run `!bash colab.sh 10` in a cell after downloading it.
