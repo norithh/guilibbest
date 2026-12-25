@@ -155,17 +155,19 @@ def main():
     sway = headless()
     try:
         pointer = Pointer()
-        holder = subprocess.Popen(["wtype", "-s", "86400000"])
         runs, failed = [], 0
         for _ in range(args.runs):
+            # sway has no keymap once a typing wtype exits, and gpui panics without one
+            holder = subprocess.Popen(["wtype", "-k", "Shift_L", "-s", "600000"])
+            time.sleep(0.5)
             try:
                 runs.append(run(args.binary, pointer, args.use_seconds))
             except (SystemExit, OSError, KeyError) as error:
                 print("run failed:", error)
                 failed += 1
-        if holder.poll() is not None:
-            raise SystemExit(f"keyboard holder exited with {holder.returncode}")
-        holder.kill()
+            finally:
+                holder.kill()
+                holder.wait()
     finally:
         sway.terminate()
 
