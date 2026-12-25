@@ -129,11 +129,11 @@ def headless():
         env["WLR_RENDERER"] = "pixman"
     options = {"env": env, "stdout": subprocess.DEVNULL, "stderr": subprocess.DEVNULL}
     try:
-        sway = subprocess.Popen(["sway", "-c", config], **options)
+        sway = subprocess.Popen(["sway", "--unsupported-gpu", "-c", config], **options)
     except PermissionError:
         # containers refuse binaries with file capabilities, a copy has none
         copy = shutil.copy(shutil.which("sway"), tempfile.mkdtemp())
-        sway = subprocess.Popen([copy, "-c", config], **options)
+        sway = subprocess.Popen([copy, "--unsupported-gpu", "-c", config], **options)
     for _ in range(100):
         time.sleep(0.1)
         if new := [p for p in set(runtime.glob("wayland-*")) - before if p.suffix != ".lock"]:

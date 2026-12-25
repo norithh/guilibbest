@@ -16,8 +16,15 @@ Slint, egui, iced, Freya and gpui: startup, memory, snappiness.
 5. dashboard, 8 animated charts
 
 ## Run
-    ./build.sh
-    ./bench.sh dough
+On any glibc Arch x86_64 machine, no build needed:
+
+    gh auth login
+    gh auth setup-git
+    gh repo clone norithh/guilibbest && guilibbest/test.sh
+
+`test.sh` installs missing packages, downloads the release binaries, runs the benchmark and pushes `results/<hostname>/`.
+
+After a code change: `./build.sh`, then upload a new release.
 
 Needs `sway` and `wtype`. The harness runs apps in its own headless sway, starts them, waits, then clicks and types for 20s. RAM is read before and after.
 
